@@ -4,11 +4,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="ad994aed-6ec0-45e0-89ec-5d14ff80a0aa" name="변경" comment="논문 기반 Readme 작성 및 기본 설정">
-      <change afterPath="$PROJECT_DIR$/.gitignore" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/README.md" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-    </list>
+    <list default="true" id="ad994aed-6ec0-45e0-89ec-5d14ff80a0aa" name="변경" comment="학습·평가 파이프라인 코드 추가&#10;&#10;- prepare_data: AI Hub JSON → YOLO 변환, 960×540 미만 제외, 7:2:1 분할(seed 42)&#10;- preprocess: HE, CLAHE, 감마 보정, FSRCNN/ESPCN 초해상화 (VDSR 미구현)&#10;- train: YOLOv8n 학습 (epoch 30, batch 16, imgsz 640)&#10;- evaluate: mAP50, mAP50:95, Recall, 클래스별 성능, FPS(전처리+추론) 측정&#10;- visualize: GT vs 예측 결과 이미지 저장&#10;- requirements.txt 추가, README 실행 방법 갱신&#10;- .idea/ 추적 해제, models/ ignore 추가" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -75,11 +71,20 @@
       <option name="project" value="LOCAL" />
       <updated>1797344409912</updated>
     </task>
-    <option name="localTasksCounter" value="2" />
+    <task id="LOCAL-00002" summary="학습·평가 파이프라인 코드 추가&#10;&#10;- prepare_data: AI Hub JSON → YOLO 변환, 960×540 미만 제외, 7:2:1 분할(seed 42)&#10;- preprocess: HE, CLAHE, 감마 보정, FSRCNN/ESPCN 초해상화 (VDSR 미구현)&#10;- train: YOLOv8n 학습 (epoch 30, batch 16, imgsz 640)&#10;- evaluate: mAP50, mAP50:95, Recall, 클래스별 성능, FPS(전처리+추론) 측정&#10;- visualize: GT vs 예측 결과 이미지 저장&#10;- requirements.txt 추가, README 실행 방법 갱신&#10;- .idea/ 추적 해제, models/ ignore 추가">
+      <option name="closed" value="true" />
+      <created>1797344729975</created>
+      <option name="number" value="00002" />
+      <option name="presentableId" value="LOCAL-00002" />
+      <option name="project" value="LOCAL" />
+      <updated>1797344729975</updated>
+    </task>
+    <option name="localTasksCounter" value="3" />
     <servers />
   </component>
   <component name="VcsManagerConfiguration">
     <MESSAGE value="논문 기반 Readme 작성 및 기본 설정" />
-    <option name="LAST_COMMIT_MESSAGE" value="논문 기반 Readme 작성 및 기본 설정" />
+    <MESSAGE value="학습·평가 파이프라인 코드 추가&#10;&#10;- prepare_data: AI Hub JSON → YOLO 변환, 960×540 미만 제외, 7:2:1 분할(seed 42)&#10;- preprocess: HE, CLAHE, 감마 보정, FSRCNN/ESPCN 초해상화 (VDSR 미구현)&#10;- train: YOLOv8n 학습 (epoch 30, batch 16, imgsz 640)&#10;- evaluate: mAP50, mAP50:95, Recall, 클래스별 성능, FPS(전처리+추론) 측정&#10;- visualize: GT vs 예측 결과 이미지 저장&#10;- requirements.txt 추가, README 실행 방법 갱신&#10;- .idea/ 추적 해제, models/ ignore 추가" />
+    <option name="LAST_COMMIT_MESSAGE" value="학습·평가 파이프라인 코드 추가&#10;&#10;- prepare_data: AI Hub JSON → YOLO 변환, 960×540 미만 제외, 7:2:1 분할(seed 42)&#10;- preprocess: HE, CLAHE, 감마 보정, FSRCNN/ESPCN 초해상화 (VDSR 미구현)&#10;- train: YOLOv8n 학습 (epoch 30, batch 16, imgsz 640)&#10;- evaluate: mAP50, mAP50:95, Recall, 클래스별 성능, FPS(전처리+추론) 측정&#10;- visualize: GT vs 예측 결과 이미지 저장&#10;- requirements.txt 추가, README 실행 방법 갱신&#10;- .idea/ 추적 해제, models/ ignore 추가" />
   </component>
 </project>

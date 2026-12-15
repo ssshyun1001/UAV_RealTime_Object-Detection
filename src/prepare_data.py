@@ -88,7 +88,9 @@ def build(method: str, raw_dir: Path = RAW_DIR, workers: int = 8) -> Path:
         if method == "baseline":
             shutil.copyfile(img_path, dst)
         else:
-            cv2.imwrite(str(dst), preprocess(cv2.imread(str(img_path))))
+            # 원 실험과 동일하게 JPEG 품질 100으로 저장 (재압축 손실 최소화)
+            cv2.imwrite(str(dst), preprocess(cv2.imread(str(img_path))),
+                        [cv2.IMWRITE_JPEG_QUALITY, 100])
         (out / "labels" / split / f"{img_path.stem}.txt").write_text(label, encoding="utf-8")
 
     for split, items in splits.items():
