@@ -1,0 +1,35 @@
+# ===== Dataset (AI Hub 이용약관상 재배포 불가) =====
+Sample_Data/
+data/
+datasets/
+
+# ===== 실험 산출물 =====
+runs/
+outputs/
+preprocessed/
+*.pt
+*.pth
+*.onnx
+*.engine
+*.pb
+# 결과 이미지는 assets/ 에만 두고 커밋
+!assets/**
+
+# ===== IDE =====
+.idea/
+.vscode/
+
+# ===== Python =====
+__pycache__/
+*.py[cod]
+*.egg-info/
+.ipynb_checkpoints/
+.venv/
+venv/
+env/
+.env
+
+# ===== OS =====
+.DS_Store
+Thumbs.db
+desktop.ini
