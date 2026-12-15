@@ -33,3 +33,6 @@ env/
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# 초해상화 가중치
+models/

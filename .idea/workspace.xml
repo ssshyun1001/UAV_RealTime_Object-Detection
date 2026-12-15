@@ -4,7 +4,9 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="ad994aed-6ec0-45e0-89ec-5d14ff80a0aa" name="변경" comment="">
+    <list default="true" id="ad994aed-6ec0-45e0-89ec-5d14ff80a0aa" name="변경" comment="논문 기반 Readme 작성 및 기본 설정">
+      <change afterPath="$PROJECT_DIR$/.gitignore" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/README.md" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -44,6 +46,8 @@
 }]]></component>
   <component name="RecentsManager">
     <key name="MoveFile.RECENT_KEYS">
+      <recent name="C:\Users\LG\PycharmProjects\UAV_RealTime_Object-Detection\Sample_Data\Labeling" />
+      <recent name="C:\Users\LG\PycharmProjects\UAV_RealTime_Object-Detection\Sample_Data\Image" />
       <recent name="C:\Users\LG\PycharmProjects\UAV_RealTime_Object-Detection\Sample_Data" />
     </key>
   </component>
@@ -63,6 +67,19 @@
       <option name="presentableId" value="Default" />
       <updated>1797343031893</updated>
     </task>
+    <task id="LOCAL-00001" summary="논문 기반 Readme 작성 및 기본 설정">
+      <option name="closed" value="true" />
+      <created>1797344409912</created>
+      <option name="number" value="00001" />
+      <option name="presentableId" value="LOCAL-00001" />
+      <option name="project" value="LOCAL" />
+      <updated>1797344409912</updated>
+    </task>
+    <option name="localTasksCounter" value="2" />
     <servers />
+  </component>
+  <component name="VcsManagerConfiguration">
+    <MESSAGE value="논문 기반 Readme 작성 및 기본 설정" />
+    <option name="LAST_COMMIT_MESSAGE" value="논문 기반 Readme 작성 및 기본 설정" />
   </component>
 </project>

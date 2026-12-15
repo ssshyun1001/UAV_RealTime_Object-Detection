@@ -136,14 +136,41 @@ Sample_Data/
 
 ## 🚀 실행 방법
 
-> 🚧 코드 정리 중. 구현이 끝나면 업데이트할 예정입니다.
-
 ```bash
 pip install -r requirements.txt
-# python src/convert_labels.py     # AI Hub JSON → YOLO 형식 변환
-# python src/preprocess.py --method gamma
-# python src/train.py --method gamma
-# python src/evaluate.py --method gamma   # mAP / Recall / FPS
+
+# 1. AI Hub JSON → YOLO 변환 + 전처리 적용 + 7:2:1 분할  →  datasets/<method>/
+python -m src.prepare_data --method gamma
+
+# 2. YOLOv8n 학습  →  runs/train/<method>/
+python -m src.train --method gamma
+
+# 3. 정확도(mAP50, mAP50:95, Recall) + FPS 평가  →  runs/eval/<method>/
+python -m src.evaluate --method gamma
+
+# 4. 예측 결과 시각화 (Pred=초록, GT=빨강)  →  assets/predictions/<method>/
+python -m src.visualize --method gamma
+
+# 전체 기법 결과를 표 1 형식으로 요약
+python -m src.evaluate --summary
+```
+
+`--method`: `baseline` · `he` · `clahe` · `gamma` · `fsrcnn` · `espcn` · `vdsr`
+
+- **FPS**는 원본 이미지 1장당 **전처리 + 추론** 시간으로 측정합니다. 그래서 초해상화 기법은 FPS가 크게 떨어집니다.
+- 모든 기법이 같은 seed(42)로 분할되므로 train/val/test 구성이 기법 간에 동일합니다.
+- 초해상화 가중치(`FSRCNN_x2.pb`, `ESPCN_x2.pb`)는 `models/sr/`에 넣어주세요. ([OpenCV dnn_superres](https://github.com/opencv/opencv_contrib/tree/master/modules/dnn_superres))
+
+### 프로젝트 구조
+
+```
+src/
+├── config.py        # 경로·클래스·하이퍼파라미터
+├── preprocess.py    # 이미지 개선 기법 6종
+├── prepare_data.py  # JSON → YOLO 변환, 크기 필터(960×540 미만 제외), 분할, data.yaml
+├── train.py         # YOLOv8n 학습
+├── evaluate.py      # mAP / Recall / 클래스별 성능 / FPS
+└── visualize.py     # GT vs 예측 시각화
 ```
 
 ---
