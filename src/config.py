@@ -47,7 +47,11 @@ MODEL = "yolov8n.pt"
 EPOCHS = 30
 BATCH = 16
 IMG_SZ = 640
-OPTIMIZER = "auto"                      # 논문 실험과 동일. Ultralytics가 AdamW와 학습률을 자동 선택
+OPTIMIZER = "AdamW"
+# 논문 실험은 lr 0.01 설정 + optimizer="auto"로 실행됐고, 이때 Ultralytics가 실제로 적용한 값이 아래와 같다.
+LR0 = 0.000769                          # 0.002 * 5 / (4 + 클래스 수 9)
+MOMENTUM = 0.9
+WARMUP_BIAS_LR = 0.0
 WORKERS = 2
 
 # ----- 전처리 기법 -----

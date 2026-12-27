@@ -128,9 +128,13 @@ Sample_Data/
 | Model | YOLOv8n (Ultralytics) |
 | Input size | 640 × 640 |
 | Epochs / Batch | 30 / 16 |
-| Optimizer | AdamW (lr = 0.01) |
+| Optimizer | AdamW (lr 0.01 설정, Ultralytics 자동 조정으로 실제 적용값 0.000769) |
 | SR 배율 | ×2 |
-| 논문 실험 환경 | Google Colab Pro+, NVIDIA Tesla T4 (15GB), CUDA 12.6 |
+| 플랫폼 | Google Colab Pro+ |
+| GPU | NVIDIA Tesla T4 (VRAM 15GB) |
+| CPU / RAM | 2코어 / 12GB |
+| CUDA | 12.6 |
+| 주요 라이브러리 | ultralytics 8.3.20, opencv-contrib-python 4.12.0.88, numpy 2.0.2 |
 
 ---
 
@@ -200,12 +204,6 @@ src/
 
 - 윤서현‡ · 박정원‡ · 공다원‡ (‡ 공동 1저자)
 - 박민서* (교신저자)
-
-### 내 역할 (윤서현)
-
-<!-- TODO: 본인이 담당한 부분을 구체적으로 작성 (예: 전처리 파이프라인 구현, FPS 측정 설계, 결과 분석 등) -->
-- 
-- 
 
 ---
 

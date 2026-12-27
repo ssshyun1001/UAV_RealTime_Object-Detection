@@ -5,8 +5,8 @@
 import argparse
 import os
 
-from ..config import (BATCH, DATASET_DIR, EPOCHS, IMG_SZ, METHODS, MODEL, OPTIMIZER, RUNS_DIR,
-                      SEED, WORKERS)
+from ..config import (BATCH, DATASET_DIR, EPOCHS, IMG_SZ, LR0, METHODS, MODEL, MOMENTUM,
+                      OPTIMIZER, RUNS_DIR, SEED, WARMUP_BIAS_LR, WORKERS)
 
 
 def train(method: str, epochs: int = EPOCHS, batch: int = BATCH, device: str | None = None):
@@ -24,6 +24,9 @@ def train(method: str, epochs: int = EPOCHS, batch: int = BATCH, device: str | N
         batch=batch,
         imgsz=IMG_SZ,
         optimizer=OPTIMIZER,
+        lr0=LR0,
+        momentum=MOMENTUM,
+        warmup_bias_lr=WARMUP_BIAS_LR,
         project=str(RUNS_DIR / "train"),
         name=method,
         exist_ok=False,     # 같은 이름이 있으면 method2, method3 ... 로 새로 저장
