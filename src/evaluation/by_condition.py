@@ -15,6 +15,7 @@ import yaml
 from ..config import DATASET_DIR, METHODS, NIGHT_NAMES, RUNS_DIR, WEATHER_NAMES
 from ..data.split import check_same_test_set, read_test_sources
 from .evaluate import accuracy
+from .weights import find_weights
 
 NAMES = {"night": NIGHT_NAMES, "weather": WEATHER_NAMES}
 
@@ -35,7 +36,7 @@ def evaluate_by(method: str, by: str, weights: Path | None = None, device=None) 
     from ultralytics import YOLO
 
     check_same_test_set(method)
-    model = YOLO(str(weights or RUNS_DIR / "train" / method / "weights" / "best.pt"))
+    model = YOLO(str(find_weights(method, weights)))
     base = yaml.safe_load((DATASET_DIR / method / "data.yaml").read_text(encoding="utf-8"))
     out = RUNS_DIR / "eval" / method
     tmp = out / f"by_{by}"

@@ -14,6 +14,7 @@ import pandas as pd
 from ..config import BATCH, CLASS_NAMES, DATASET_DIR, IMG_SZ, METHODS, RUNS_DIR
 from ..data.split import check_same_test_set, read_test_sources
 from .fps import fps
+from .weights import find_weights
 
 
 def accuracy(model, data_yaml: Path, split: str, device=None) -> tuple[dict, pd.DataFrame]:
@@ -33,7 +34,7 @@ def evaluate(method: str, weights: Path | None = None, device=None):
     from ultralytics import YOLO
 
     check_same_test_set(method)     # 모든 기법을 같은 test 이미지로 비교
-    weights = weights or RUNS_DIR / "train" / method / "weights" / "best.pt"
+    weights = find_weights(method, weights)
     data_dir = DATASET_DIR / method
     model = YOLO(str(weights))
 

@@ -8,7 +8,8 @@ from pathlib import Path
 
 import cv2
 
-from ..config import ASSETS_DIR, CLASS_NAMES, DATASET_DIR, METHODS, RUNS_DIR, SEED
+from ..config import ASSETS_DIR, CLASS_NAMES, DATASET_DIR, METHODS, SEED
+from .weights import find_weights
 
 GREEN, RED = (0, 255, 0), (0, 0, 255)   # BGR
 
@@ -39,7 +40,7 @@ def draw_pred(img, result):
 def visualize(method: str, n: int = 5, weights: Path | None = None, conf: float = 0.25):
     from ultralytics import YOLO
 
-    weights = weights or RUNS_DIR / "train" / method / "weights" / "best.pt"
+    weights = find_weights(method, weights)
     data_dir = DATASET_DIR / method
     test_imgs = sorted((data_dir / "images" / "test").glob("*.jpg"))
     random.seed(SEED)

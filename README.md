@@ -142,9 +142,22 @@ Sample_Data/
 
 ## 🚀 실행 방법
 
+### 설치
+
 ```bash
 pip install -r requirements.txt
 
+# ultralytics가 함께 설치하는 opencv-python은 초해상화용 opencv-contrib-python과 충돌하므로 정리
+pip uninstall -y opencv-python opencv-python-headless
+pip install --force-reinstall --no-deps opencv-contrib-python==4.12.0.88
+
+# 확인: OK가 나오면 정상
+python -c "from cv2 import dnn_superres; dnn_superres.DnnSuperResImpl_create(); print('OK')"
+```
+
+### 실행
+
+```bash
 # 1. 데이터 통계 (객체 비율, 주야간·기상 분포 등)  →  outputs/statistics/
 python -m src.data.statistics
 
@@ -169,6 +182,7 @@ python -m src.evaluation.evaluate --summary
 
 `--method`: `baseline` · `he` · `clahe` · `gamma` · `fsrcnn` · `espcn` · `vdsr`
 
+- 평가와 시각화는 해당 기법의 **가장 최근 학습 가중치**를 씁니다. 다른 가중치는 `--weights`로 지정합니다.
 - 이 코드의 **FPS**는 원본 이미지 1장당 **전처리 + 추론** 시간으로 측정합니다. 그래서 초해상화 기법은 FPS가 크게 떨어집니다.
 - Baseline을 포함한 모든 기법이 같은 분할(파일명 정렬 후 seed 42 셔플)을 씁니다. 평가할 때 test 이미지가 기법 간에 다르면 오류로 알려줍니다.
 - 초해상화 가중치는 `models/sr/`에 넣어주세요.
@@ -194,6 +208,7 @@ src/
 └── evaluation/
     ├── evaluate.py            # mAP / Recall / 클래스별 성능 + 전체 요약
     ├── fps.py                 # 전처리 + 추론 속도
+    ├── weights.py             # 가장 최근 학습 가중치 선택
     ├── by_condition.py        # 주야간·기상 조건별 성능
     └── visualize.py           # GT vs 예측 시각화
 ```
