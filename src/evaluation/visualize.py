@@ -1,6 +1,6 @@
 """예측 결과 시각화 (Pred = 초록, GT = 빨강) → assets/predictions/<method>/
 
-    python -m src.visualize --method gamma --n 5
+    python -m src.evaluation.visualize --method gamma --n 5
 """
 import argparse
 import random
@@ -8,7 +8,7 @@ from pathlib import Path
 
 import cv2
 
-from .config import ASSETS_DIR, CLASS_NAMES, DATASET_DIR, METHODS, RUNS_DIR, SEED
+from ..config import ASSETS_DIR, CLASS_NAMES, DATASET_DIR, METHODS, RUNS_DIR, SEED
 
 GREEN, RED = (0, 255, 0), (0, 0, 255)   # BGR
 

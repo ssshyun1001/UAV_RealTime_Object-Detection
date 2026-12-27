@@ -1,20 +1,19 @@
 """정확도(mAP50, mAP50:95, Recall)와 실시간성(FPS) 평가.
 
-    python -m src.evaluate --method gamma
-    python -m src.evaluate --method gamma --weights runs/train/gamma/weights/best.pt
+    python -m src.evaluation.evaluate --method gamma
+    python -m src.evaluation.evaluate --summary
 
 결과: runs/eval/<method>/metrics.json, per_class.csv
 """
 import argparse
 import json
-import time
 from pathlib import Path
 
-import cv2
 import pandas as pd
 
-from .config import BATCH, CLASS_NAMES, DATASET_DIR, IMG_SZ, METHODS, RUNS_DIR
-from .preprocess import get_preprocessor
+from ..config import BATCH, CLASS_NAMES, DATASET_DIR, IMG_SZ, METHODS, RUNS_DIR
+from ..data.split import check_same_test_set, read_test_sources
+from .fps import fps
 
 
 def accuracy(model, data_yaml: Path, split: str, device=None) -> tuple[dict, pd.DataFrame]:
@@ -30,23 +29,10 @@ def accuracy(model, data_yaml: Path, split: str, device=None) -> tuple[dict, pd.
     return {k: round(float(v), 4) for k, v in summary.items()}, pd.DataFrame(rows).round(4)
 
 
-def fps(model, method: str, sources: list[str], warmup: int = 10, device=None) -> float:
-    """원본 이미지 1장당 '전처리 + 추론' 시간 기준 FPS. (디스크 읽기 시간은 제외)"""
-    preprocess = get_preprocessor(method)
-    imgs = [cv2.imread(s) for s in sources]
-
-    for img in imgs[:warmup]:
-        model.predict(preprocess(img), imgsz=IMG_SZ, device=device, verbose=False)
-
-    start = time.perf_counter()
-    for img in imgs:
-        model.predict(preprocess(img), imgsz=IMG_SZ, device=device, verbose=False)
-    return round(len(imgs) / (time.perf_counter() - start), 2)
-
-
 def evaluate(method: str, weights: Path | None = None, device=None):
     from ultralytics import YOLO
 
+    check_same_test_set(method)     # 모든 기법을 같은 test 이미지로 비교
     weights = weights or RUNS_DIR / "train" / method / "weights" / "best.pt"
     data_dir = DATASET_DIR / method
     model = YOLO(str(weights))
@@ -58,8 +44,7 @@ def evaluate(method: str, weights: Path | None = None, device=None):
         if split == "test":
             per_class = df
 
-    sources = (data_dir / "test_sources.txt").read_text(encoding="utf-8").splitlines()
-    result["fps"] = fps(model, method, sources, device=device)
+    result["fps"] = fps(model, method, read_test_sources(method), device=device)
 
     out = RUNS_DIR / "eval" / method
     out.mkdir(parents=True, exist_ok=True)

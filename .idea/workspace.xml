@@ -4,7 +4,18 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="ad994aed-6ec0-45e0-89ec-5d14ff80a0aa" name="변경" comment="학습·평가 파이프라인 코드 추가&#10;&#10;- prepare_data: AI Hub JSON → YOLO 변환, 960×540 미만 제외, 7:2:1 분할(seed 42)&#10;- preprocess: HE, CLAHE, 감마 보정, FSRCNN/ESPCN 초해상화 (VDSR 미구현)&#10;- train: YOLOv8n 학습 (epoch 30, batch 16, imgsz 640)&#10;- evaluate: mAP50, mAP50:95, Recall, 클래스별 성능, FPS(전처리+추론) 측정&#10;- visualize: GT vs 예측 결과 이미지 저장&#10;- requirements.txt 추가, README 실행 방법 갱신&#10;- .idea/ 추적 해제, models/ ignore 추가" />
+    <list default="true" id="ad994aed-6ec0-45e0-89ec-5d14ff80a0aa" name="변경" comment="처리 이미지 저장 시 JPEG 품질 100으로 설정 (원 실험과 동일)">
+      <change beforePath="$PROJECT_DIR$/.gitignore" beforeDir="false" afterPath="$PROJECT_DIR$/.gitignore" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/README.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/requirements.txt" beforeDir="false" afterPath="$PROJECT_DIR$/requirements.txt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/config.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/config.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/evaluate.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/evaluation/evaluate.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/prepare_data.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/data/build.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/preprocess.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/preprocessing/super_resolution.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/train.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/modeling/train.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/visualize.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/evaluation/visualize.py" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -13,33 +24,33 @@
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
-  <component name="GitHubPullRequestSearchHistory"><![CDATA[{
-  "lastFilter": {
-    "state": "OPEN",
-    "assignee": "ssshyun1001"
+  <component name="GitHubPullRequestSearchHistory">{
+  &quot;lastFilter&quot;: {
+    &quot;state&quot;: &quot;OPEN&quot;,
+    &quot;assignee&quot;: &quot;ssshyun1001&quot;
   }
-}]]></component>
-  <component name="GithubPullRequestsUISettings"><![CDATA[{
-  "selectedUrlAndAccountId": {
-    "url": "https://github.com/ssshyun1001/UAV_RealTime_Object-Detection.git",
-    "accountId": "9e276aca-3cbd-4555-b399-7a13666e2ed2"
+}</component>
+  <component name="GithubPullRequestsUISettings">{
+  &quot;selectedUrlAndAccountId&quot;: {
+    &quot;url&quot;: &quot;https://github.com/ssshyun1001/UAV_RealTime_Object-Detection.git&quot;,
+    &quot;accountId&quot;: &quot;9e276aca-3cbd-4555-b399-7a13666e2ed2&quot;
   }
-}]]></component>
-  <component name="ProjectColorInfo"><![CDATA[{
-  "associatedIndex": 4
-}]]></component>
+}</component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 4
+}</component>
   <component name="ProjectId" id="3NVrN0iqYQbCNdwj0jIGMEKsy6T" />
   <component name="ProjectLevelVcsManager" settingsEditedManually="true" />
   <component name="ProjectViewState">
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "git-widget-placeholder": "master"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;master&quot;
   }
-}]]></component>
+}</component>
   <component name="RecentsManager">
     <key name="MoveFile.RECENT_KEYS">
       <recent name="C:\Users\LG\PycharmProjects\UAV_RealTime_Object-Detection\Sample_Data\Labeling" />
@@ -79,12 +90,21 @@
       <option name="project" value="LOCAL" />
       <updated>1797344729975</updated>
     </task>
-    <option name="localTasksCounter" value="3" />
+    <task id="LOCAL-00003" summary="처리 이미지 저장 시 JPEG 품질 100으로 설정 (원 실험과 동일)">
+      <option name="closed" value="true" />
+      <created>1797344900048</created>
+      <option name="number" value="00003" />
+      <option name="presentableId" value="LOCAL-00003" />
+      <option name="project" value="LOCAL" />
+      <updated>1797344900048</updated>
+    </task>
+    <option name="localTasksCounter" value="4" />
     <servers />
   </component>
   <component name="VcsManagerConfiguration">
     <MESSAGE value="논문 기반 Readme 작성 및 기본 설정" />
     <MESSAGE value="학습·평가 파이프라인 코드 추가&#10;&#10;- prepare_data: AI Hub JSON → YOLO 변환, 960×540 미만 제외, 7:2:1 분할(seed 42)&#10;- preprocess: HE, CLAHE, 감마 보정, FSRCNN/ESPCN 초해상화 (VDSR 미구현)&#10;- train: YOLOv8n 학습 (epoch 30, batch 16, imgsz 640)&#10;- evaluate: mAP50, mAP50:95, Recall, 클래스별 성능, FPS(전처리+추론) 측정&#10;- visualize: GT vs 예측 결과 이미지 저장&#10;- requirements.txt 추가, README 실행 방법 갱신&#10;- .idea/ 추적 해제, models/ ignore 추가" />
-    <option name="LAST_COMMIT_MESSAGE" value="학습·평가 파이프라인 코드 추가&#10;&#10;- prepare_data: AI Hub JSON → YOLO 변환, 960×540 미만 제외, 7:2:1 분할(seed 42)&#10;- preprocess: HE, CLAHE, 감마 보정, FSRCNN/ESPCN 초해상화 (VDSR 미구현)&#10;- train: YOLOv8n 학습 (epoch 30, batch 16, imgsz 640)&#10;- evaluate: mAP50, mAP50:95, Recall, 클래스별 성능, FPS(전처리+추론) 측정&#10;- visualize: GT vs 예측 결과 이미지 저장&#10;- requirements.txt 추가, README 실행 방법 갱신&#10;- .idea/ 추적 해제, models/ ignore 추가" />
+    <MESSAGE value="처리 이미지 저장 시 JPEG 품질 100으로 설정 (원 실험과 동일)" />
+    <option name="LAST_COMMIT_MESSAGE" value="처리 이미지 저장 시 JPEG 품질 100으로 설정 (원 실험과 동일)" />
   </component>
 </project>

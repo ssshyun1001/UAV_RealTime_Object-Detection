@@ -53,7 +53,7 @@ AI Hub 군 경계 작전      명암 대비                   YOLOv8n           
 |---|---|---|
 | 명암 대비 | Histogram Equalization | 누적분포함수로 픽셀 분포를 고르게 펴서 대비 향상 |
 | | CLAHE | 타일 단위로 평활화하고 상한선을 둬서 노이즈 증폭 억제 |
-| | Gamma Correction | 비선형 밝기 변환으로 어두운 영역의 가시성 개선. 픽셀 단위 연산이라 가벼움 |
+| | Gamma Correction | 비선형 변환으로 이미지의 밝기를 조정. 픽셀 단위 연산이라 가벼움 |
 | 초해상화 | FSRCNN | 저해상도 입력에서 바로 특징을 뽑고 역합성곱으로 복원 |
 | | ESPCN | 서브픽셀 합성곱(Pixel Shuffle)으로 연산량 감소 |
 | | VDSR | 깊은 CNN과 잔차 학습으로 복원 품질에 초점 |
@@ -139,38 +139,57 @@ Sample_Data/
 ```bash
 pip install -r requirements.txt
 
-# 1. AI Hub JSON → YOLO 변환 + 전처리 적용 + 7:2:1 분할  →  datasets/<method>/
-python -m src.prepare_data --method gamma
+# 1. 데이터 통계 (객체 비율, 주야간·기상 분포 등)  →  outputs/statistics/
+python -m src.data.statistics
 
-# 2. YOLOv8n 학습  →  runs/train/<method>/
-python -m src.train --method gamma
+# 2. AI Hub JSON → YOLO 변환 + 전처리 적용 + 7:2:1 분할  →  datasets/<method>/
+python -m src.data.build --method gamma
 
-# 3. 정확도(mAP50, mAP50:95, Recall) + FPS 평가  →  runs/eval/<method>/
-python -m src.evaluate --method gamma
+# 3. YOLOv8n 학습  →  runs/train/<method>/
+python -m src.modeling.train --method gamma
 
-# 4. 예측 결과 시각화 (Pred=초록, GT=빨강)  →  assets/predictions/<method>/
-python -m src.visualize --method gamma
+# 4. 정확도(mAP50, mAP50:95, Recall) + FPS 평가  →  runs/eval/<method>/
+python -m src.evaluation.evaluate --method gamma
+
+# 5. 주야간(night)·기상(weather) 조건별 정확도  →  runs/eval/<method>/
+python -m src.evaluation.by_condition --method gamma --by weather
+
+# 6. 예측 결과 시각화 (Pred=초록, GT=빨강)  →  assets/predictions/<method>/
+python -m src.evaluation.visualize --method gamma
 
 # 전체 기법 결과를 표 1 형식으로 요약
-python -m src.evaluate --summary
+python -m src.evaluation.evaluate --summary
 ```
 
 `--method`: `baseline` · `he` · `clahe` · `gamma` · `fsrcnn` · `espcn` · `vdsr`
 
 - **FPS**는 원본 이미지 1장당 **전처리 + 추론** 시간으로 측정합니다. 그래서 초해상화 기법은 FPS가 크게 떨어집니다.
-- 모든 기법이 같은 seed(42)로 분할되므로 train/val/test 구성이 기법 간에 동일합니다.
-- 초해상화 가중치(`FSRCNN_x2.pb`, `ESPCN_x2.pb`)는 `models/sr/`에 넣어주세요. ([OpenCV dnn_superres](https://github.com/opencv/opencv_contrib/tree/master/modules/dnn_superres))
+- Baseline을 포함한 모든 기법이 같은 분할(파일명 정렬 후 seed 42 셔플)을 씁니다. 평가할 때 test 이미지가 기법 간에 다르면 오류로 알려줍니다.
+- 초해상화 가중치는 `models/sr/`에 넣어주세요.
+  - `FSRCNN_x2.pb`, `ESPCN_x2.pb`: [OpenCV dnn_superres](https://github.com/opencv/opencv_contrib/tree/master/modules/dnn_superres)
+  - `model_epoch_50.pth` (VDSR): [pytorch-vdsr](https://github.com/twtygqyy/pytorch-vdsr/tree/master/model)
 
 ### 프로젝트 구조
 
 ```
 src/
-├── config.py        # 경로·클래스·하이퍼파라미터
-├── preprocess.py    # 이미지 개선 기법 6종
-├── prepare_data.py  # JSON → YOLO 변환, 크기 필터(960×540 미만 제외), 분할, data.yaml
-├── train.py         # YOLOv8n 학습
-├── evaluate.py      # mAP / Recall / 클래스별 성능 / FPS
-└── visualize.py     # GT vs 예측 시각화
+├── config.py                  # 경로·클래스·하이퍼파라미터
+├── data/
+│   ├── labels.py              # 이미지-JSON 매칭, YOLO 라벨 변환 (960×540 미만 제외)
+│   ├── split.py               # 모든 기법 공통 7:2:1 분할
+│   ├── build.py               # 전처리 적용 + YOLO 데이터셋 생성
+│   └── statistics.py          # 객체 비율, 주야간·기상·파도 분포, 해상도
+├── preprocessing/
+│   ├── contrast.py            # HE, CLAHE, 감마 보정
+│   ├── super_resolution.py    # FSRCNN, ESPCN, VDSR
+│   └── gamma_grid.py          # 감마 값별(0.4~1.8) 비교 이미지
+├── modeling/
+│   └── train.py               # YOLOv8n 학습
+└── evaluation/
+    ├── evaluate.py            # mAP / Recall / 클래스별 성능 + 전체 요약
+    ├── fps.py                 # 전처리 + 추론 속도
+    ├── by_condition.py        # 주야간·기상 조건별 성능
+    └── visualize.py           # GT vs 예측 시각화
 ```
 
 ---

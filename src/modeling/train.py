@@ -1,11 +1,12 @@
-"""YOLOv8n 학습.
+"""YOLOv8n 학습 (논문과 같은 하이퍼파라미터).
 
-    python -m src.train --method gamma
+    python -m src.modeling.train --method gamma
 """
 import argparse
 import os
 
-from .config import BATCH, DATASET_DIR, EPOCHS, IMG_SZ, METHODS, MODEL, RUNS_DIR, SEED, WORKERS
+from ..config import (BATCH, DATASET_DIR, EPOCHS, IMG_SZ, METHODS, MODEL, OPTIMIZER, RUNS_DIR,
+                      SEED, WORKERS)
 
 
 def train(method: str, epochs: int = EPOCHS, batch: int = BATCH, device: str | None = None):
@@ -14,7 +15,7 @@ def train(method: str, epochs: int = EPOCHS, batch: int = BATCH, device: str | N
 
     data_yaml = DATASET_DIR / method / "data.yaml"
     if not data_yaml.exists():
-        raise FileNotFoundError(f"{data_yaml} 없음 → 먼저 `python -m src.prepare_data --method {method}` 실행")
+        raise FileNotFoundError(f"{data_yaml} 없음 → 먼저 `python -m src.data.build --method {method}` 실행")
 
     model = YOLO(MODEL)
     model.train(
@@ -22,10 +23,10 @@ def train(method: str, epochs: int = EPOCHS, batch: int = BATCH, device: str | N
         epochs=epochs,
         batch=batch,
         imgsz=IMG_SZ,
+        optimizer=OPTIMIZER,
         project=str(RUNS_DIR / "train"),
         name=method,
         exist_ok=False,     # 같은 이름이 있으면 method2, method3 ... 로 새로 저장
-        augment=False,
         seed=SEED,
         workers=WORKERS,
         plots=True,
