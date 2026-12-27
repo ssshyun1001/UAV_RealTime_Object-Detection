@@ -42,7 +42,7 @@ AI Hub 군 경계 작전      명암 대비                   YOLOv8n           
 환경 합성데이터(2024)    - Histogram Equalization    Input 640×640           - FPS
 - EO 7,120장            - CLAHE                    Epochs 30
 - 1920×1080             - Gamma Correction         Batch 16                Accuracy
-                        초해상화 (×2)               AdamW (lr=0.01)         - mAP50
+                        초해상화 (×2)               AdamW (lr=0.000769)     - mAP50
                         - FSRCNN / ESPCN / VDSR                            - mAP50:95
                                                                            - Recall
 ```
@@ -73,6 +73,8 @@ AI Hub 군 경계 작전      명암 대비                   YOLOv8n           
 | FSRCNN | 0.9846 | 0.7884 | 0.9531 | 0.9742 | 0.7768 | 0.9411 | 0.22 |
 | ESPCN | 0.9851 | 0.7875 | 0.9569 | 0.9808 | 0.7788 | 0.9536 | 0.28 |
 | VDSR | 0.9833 | 0.7790 | 0.9548 | 0.9758 | 0.7698 | 0.9440 | 0.33 |
+
+> 위 표는 논문에 실린 수치입니다. 이 저장소의 코드는 모든 기법의 데이터 분할을 통일하고 VDSR 가중치 적용을 수정했으므로, 다시 실행하면 Baseline과 VDSR을 중심으로 결과가 다를 수 있습니다. FPS는 실행 환경과 측정 방식에 따라 달라집니다.
 
 ### 표 2. 클래스별 탐지 성능 (감마 보정, Test)
 
@@ -167,7 +169,7 @@ python -m src.evaluation.evaluate --summary
 
 `--method`: `baseline` · `he` · `clahe` · `gamma` · `fsrcnn` · `espcn` · `vdsr`
 
-- **FPS**는 원본 이미지 1장당 **전처리 + 추론** 시간으로 측정합니다. 그래서 초해상화 기법은 FPS가 크게 떨어집니다.
+- 이 코드의 **FPS**는 원본 이미지 1장당 **전처리 + 추론** 시간으로 측정합니다. 그래서 초해상화 기법은 FPS가 크게 떨어집니다.
 - Baseline을 포함한 모든 기법이 같은 분할(파일명 정렬 후 seed 42 셔플)을 씁니다. 평가할 때 test 이미지가 기법 간에 다르면 오류로 알려줍니다.
 - 초해상화 가중치는 `models/sr/`에 넣어주세요.
   - `FSRCNN_x2.pb`, `ESPCN_x2.pb`: [OpenCV dnn_superres](https://github.com/opencv/opencv_contrib/tree/master/modules/dnn_superres)
